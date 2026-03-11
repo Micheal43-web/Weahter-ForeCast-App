@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+* {
+    font-family: "Open Sans", sans-serif;
+}
+
+:root {
+    /* --- الخلفية الأساسية (Light & Airy) --- */
+    --body-bg: #F1F4F9;
+    /* رمادي فاتح جداً يقرب للأبيض */
+
+    /* --- الكروت (White & Clean) --- */
+    --card-bg: #FFFFFF;
+    /* الأبيض الصريح للكارت */
+    --inner-card: #EEF6F4;
+    /* رمادي أفتح للكروت الداخلية */
+
+    /* --- النصوص (High Contrast) --- */
+    --text-dim: #666666;
+    --text-main: #212121;
+    /* أسود ناعم للعناوين والدرجات */
+    /* رمادي للتاريخ والتفاصيل */
+
+    /* --- ألوان التميز (Soft Accents) --- */
+    /* بنفسجي واضحة للأيقونات */
+    --accent-blue: #2176f7;
+    /* أزرق سماوي للتفاصيل */
+
+    /* --- الظلال والحدود (Soft UI) --- */
+    --border-light: rgba(19, 19, 19, 0.05);
+    /* حد خفيف جداً */
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    /* ظل ناعم جداً مش غامق */
+}
+
+body {
+    background-color: var(--body-bg);
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--card-bg);
+    height: 650px;
+    width: 80%;
+    padding: 30px;
+    border: 2px solid var(--border-light);
+    border-radius: 30px;
+    box-shadow: var(--card-shadow);
+    z-index: -1;
+}
+
+.container input {
+    height: 30px;
+    width: 98%;
+    margin-right: -37px;
+    padding-left: 10px;
+    border-radius: 50px;
+    border: 1px solid var(--border-light);
+    outline: none;
+    background-color: var(--inner-card);
+    color: var(--text-main);
+}
+
+.container button {
+    height: 32px;
+    width: 32px;
+    background-color: var(--accent-blue);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.container button svg {
+    color: #fff;
+}
+#temp {
+    font-size: 60px;
+    margin: 5px;
+    color: var(--text-main);
+}
+
+#weather {
+    margin-top: 0;
+    margin-left: 20px;
+    font-size: 25px;
+    color: var(--text-main);
+
+}
+
+img {
+    width: 60px;
+}
+
+#city {
+    color: var(--text-dim);
+    font-size: 20px;
+    margin: 5px;
+    margin-top: 30px;
+    font-weight: 400;
+}
+
+#tempDetail {
+    margin-bottom: 10px;
+    position: relative;
+}
+
+#tempDetail::after {
+    content: '';
+    background-color: var(--body-bg);
+    height: 3px;
+    width: 100px;
+    border-radius: 100px;
+    position: absolute;
+    top: 100%;
+    margin-top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.casts {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.cast {
+    height: 190px;
+    width: 100px;
+    background-color: var(--inner-card);
+    border-radius: 20px;
+    border: 2px solid var(--border-light);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    color: var(--text-main);
+}
+
+#details {
+    display: flex;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+}
+
+.humIcon,
+.windIcon {
+    scale: .5;
+    width: 80px;
+}
+
+#humDetails,
+#windDetails {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    color: var(--text-main);
+
+}
+
+
+
+#weatherImg {
+    scale: 3;
+    margin: 30px;
+}
+
+.err {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    margin-top: 300px;
+}
+
+.errT {
+    text-align: center;
+    margin-top: 100px;
+}
+
+
+#settings {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 25px;
+    z-index: 1000;
+}
+#settings svg {
+    z-index: 1000;
+    color: var(--text-main);
+}
+
+#sets {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    
+}
+#sets button {
+    background-color: var(--inner-card);
+    color: var(--text-main);
+    border: none;
+    border-radius: 50px;
+    box-shadow: var(--card-shadow);
+    font-size: 40px;
+    padding: 50px;
+    cursor: pointer;
+}
+
+.hide {
+    display: none;
+}
+/*---Responsive---*/
+
+
+@media (max-width: 1100px) {
+    .container input {
+        margin-right: -40px;
+    }
+
+    .cast {
+        height: 200px;
+        width: 80px;
+    }
+}
+
+@media (min-width:510px) and (max-width:630px) {
+    .container input {
+        margin-right: -42px;
+    }
+
+    .cast {
+        height: 180px;
+        width: 60px;
+    }
+}
+
+@media (max-width:510px) {
+    .container input {
+        margin-right: -45px;
+    }
+
+    .cast {
+        height: 180px;
+        width: 60px;
+    }
+
+    .humIcon,
+    .windIcon {
+        scale: .5;
+        width: 80px;
+    }
+    #humDetails h2 , #windDetails h2 {
+        font-size: 20px;
+    }
+    #settings {
+        font-size: 20px;
+    }
+}
+
+@media (max-width:400px) {
+    .cast {
+        height: 200px;
+        width: 50px;
+    }
+    .container input {
+        margin-right: -48px;
+    }
+
+}
+
+
+
+/*----Dark-Mode----*/
+
+
+body.dark {
+    --text-main: #fff;
+    --text-dim: #777777;
+    --body-bg: #202020;
+    --card-bg: #232323;
+    --inner-card: #242424;
+}
